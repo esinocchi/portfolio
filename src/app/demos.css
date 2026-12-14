@@ -1,0 +1,311 @@
+body:has(.project-dialog[open]) {
+  overflow: hidden;
+}
+.project-dialog {
+  color: var(--foreground);
+  background: var(--background);
+  margin: auto;
+  width: min(96%, 980px);
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+}
+.project-dialog::backdrop {
+  background: #10160fc2;
+}
+.project-dialog header,
+.lab .bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.project-dialog header {
+  position: sticky;
+  top: 0;
+  background: inherit;
+  z-index: 1;
+  padding: 14px 4%;
+  border-bottom: 1px solid var(--border);
+}
+.project-dialog article {
+  padding: 20px 4%;
+}
+.project-dialog h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.project-dialog p {
+  margin: 10px 0;
+}
+.project-dialog .textlink {
+  margin: 0 0 16px;
+}
+.project-dialog summary {
+  padding: 18px 0;
+}
+.project-dialog details img {
+  margin: 14px auto;
+}
+.demo {
+  background: #e9e8df;
+  padding: clamp(14px, 3vw, 32px);
+}
+.demo small {
+  display: block;
+  margin-bottom: 16px;
+}
+.demo p {
+  font-size: 15px;
+}
+.demo button {
+  background: var(--foreground);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.demo .chips button {
+  background: white;
+  color: var(--foreground);
+}
+.demo .chips button:hover,
+.demo button:hover {
+  background: var(--blue);
+  color: white;
+}
+.demo .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.lab canvas {
+  display: block;
+  margin: auto;
+  background: #161616;
+  border-radius: 6px;
+  touch-action: none;
+  cursor: crosshair;
+}
+.result strong {
+  display: block;
+}
+.demo:has(.lab) {
+  padding: 20px;
+}
+.lab {
+  font-variant-numeric: tabular-nums;
+}
+.bench {
+  display: grid;
+  grid-template-columns: auto 1fr 2fr;
+  gap: 5%;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #bbb8ab;
+  margin-bottom: 14px;
+}
+.demo .lab small {
+  margin: 0 0 6px;
+  color: #514f49;
+}
+#pad {
+  width: 164px;
+  margin: 0;
+}
+.demo .lab button {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.lab .chips {
+  margin: 8px 0 0;
+  justify-content: space-between;
+}
+.result {
+  text-align: center;
+}
+.result strong {
+  font-size: clamp(58px, 7vw, 90px);
+  font-weight: 510;
+  line-height: 1.1;
+}
+#confidence,
+.best {
+  color: #b13911;
+}
+#odds > div {
+  display: grid;
+  grid-template-columns: 16px 1fr 58px;
+  align-items: center;
+  font: 13px/1.6 monospace;
+}
+#odds output {
+  text-align: right;
+}
+#odds span {
+  height: 7px;
+  background: #d8d6cd;
+}
+#odds i {
+  height: 100%;
+  display: block;
+  background: #56554e;
+}
+#odds .best i {
+  background: #e5511b;
+}
+#steps {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  margin: 10px 0 16px;
+  gap: 3px;
+}
+.demo #steps button {
+  background: #fff;
+  color: #292821;
+  border-radius: 2px;
+  padding: 8px 4px;
+  text-align: center;
+}
+.demo #steps button[aria-pressed='true'],
+.demo #steps button:hover {
+  background: #24231f;
+  color: white;
+}
+#steps span {
+  display: block;
+  font: 11px monospace;
+  color: #bd4115;
+}
+#steps [aria-pressed='true'] span,
+#steps button:hover span {
+  color: #ff956a;
+}
+.lab button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.key,
+.lab #dims {
+  font: 13px monospace;
+}
+.demo #help {
+  margin: 5px 0 12px;
+}
+#maps {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(6, 1fr);
+}
+#maps[data-count='10'] {
+  grid-template-columns: repeat(10, 1fr);
+}
+#maps[data-count='1'] {
+  display: block;
+}
+#maps canvas {
+  width: 100%;
+  max-width: 180px;
+  cursor: crosshair;
+  image-rendering: pixelated;
+  border-radius: 2px;
+  touch-action: auto;
+}
+#maps canvas[width='250'],
+#maps canvas[height='10'] {
+  max-width: 450px;
+}
+#numbers {
+  margin: 12px 0;
+  background: #fff;
+  padding: 12px;
+}
+.demo #numbers button {
+  background: none;
+  color: #b13911;
+  padding: 0;
+}
+#math,
+#terms {
+  font: 14px/1.6 monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#terms {
+  max-height: 160px;
+  overflow: auto;
+}
+#numbers summary {
+  padding: 6px 0 0;
+  font-size: 14px;
+}
+.demo .fine {
+  font-size: 13px;
+  color: #59574f;
+  margin: 8px 0 0;
+}
+@media (max-width: 790px) {
+  #steps {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  #maps[data-count='10'] {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  #maps[data-count='6'] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #steps span {
+    display: none;
+  }
+}
+@media (max-width: 590px) {
+  .demo:has(.lab) {
+    padding: 12px;
+  }
+  .bench {
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+  }
+  #odds {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+  #odds > div {
+    font-size: 11px;
+    grid-template-columns: 12px 1fr 44px;
+  }
+  #pad {
+    width: 140px;
+  }
+  .demo #steps button {
+    font-size: 11px;
+    padding: 10px 0;
+  }
+  .demo .lab button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .key,
+  .lab #dims,
+  .demo .lab small {
+    font-size: 10px;
+  }
+  .demo #help,
+  #math,
+  #terms {
+    font-size: 12px;
+  }
+  .lab .bar {
+    flex-wrap: wrap;
+  }
+}
+@media (pointer: coarse) {
+  .demo #steps button,
+  .demo .lab button,
+  .demo button {
+    min-height: 44px;
+  }
+}

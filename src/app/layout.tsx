@@ -1,50 +1,51 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
-import "./globals.css";
-import { Analytics } from "@vercel/analytics/react";
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import './globals.css';
+import { Analytics } from '@vercel/analytics/react';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const plex = localFont({
+  variable: '--font-plex',
+  src: [
+    { path: './fonts/plex-400.woff2', weight: '400' },
+    { path: './fonts/plex-500.woff2', weight: '500' },
+    { path: './fonts/plex-600.woff2', weight: '600' },
+  ],
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const mono = localFont({ variable: '--font-plex-mono', src: './fonts/plex-mono.woff2' });
+const newsreader = localFont({
+  variable: '--font-serif',
+  src: [
+    { path: './fonts/newsreader.woff2', weight: '200 800', style: 'normal' },
+    { path: './fonts/newsreader-italic.woff2', weight: '200 800', style: 'italic' },
+  ],
 });
-
-// Serif option in the writing editor. Font files load only on pages that use it.
-const newsreader = Newsreader({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  preload: false,
-});
+const description =
+  'A Work in Progress — Evan Sinocchi’s projects and field notes on engineering and everyday life.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://esinocchi.me'),
-  title: "Evan Sinocchi",
-  description: "Portfolio of Evan Sinocchi",
+  title: 'Evan Sinocchi',
+  description,
   openGraph: {
-    title: "Evan Sinocchi",
-    description: "Evan Sinocchi",
+    title: 'Evan Sinocchi',
+    description,
     images: [
       {
-        url: "/og-home.png",
+        url: '/og-home.png',
         width: 1200,
         height: 630,
-        alt: "Evan Sinocchi",
+        alt: 'Evan Sinocchi',
       },
     ],
-    type: "website",
+    type: 'website',
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Evan Sinocchi",
-    description: "Evan Sinocchi",
+    card: 'summary_large_image',
+    title: 'Evan Sinocchi',
+    description,
     images: [
       {
-        url: "/og-home.png",
+        url: '/og-home.png',
       },
     ],
   },
@@ -57,11 +58,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} antialiased`}
-      >
+      <body className={`${plex.variable} ${mono.variable} ${newsreader.variable} antialiased`}>
         {children}
-        <Analytics />
+        {process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>
   );

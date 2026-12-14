@@ -1,15 +1,19 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./journal.css";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #fbfaf8;
-  --foreground: #1a1a1a;
-  --muted: #706f6c;
+  --font-geist-mono: var(--font-plex-mono); /* Previously saved editor content */
+  --blue: #284c70;
+  --oxide: #a24f3b;
+  --background: #f4f1e8;
+  --foreground: #242824;
+  --muted: #59634e;
   --muted-strong: #3f3f3d;
-  --border: #e4e2dd;
-  --link: #1a1a1a;
+  --border: #cacaba;
+  --link: #242824;
   --success: #10b981;
   --warning: #b45309;
   --error: #dc2626;
@@ -32,12 +36,12 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-error: var(--error);
-  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-plex), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body {
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-plex), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--background);
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
@@ -94,7 +98,7 @@ a:focus-visible {
 .article-prose a { color: var(--foreground); text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
 .article-prose a:hover { text-decoration-color: var(--foreground); }
 .article-prose strong { color: var(--foreground); font-weight: 600; }
-.article-prose code { overflow-wrap: anywhere; font-family: var(--font-geist-mono), monospace; font-size: 0.88em; }
+.article-prose code { overflow-wrap: anywhere; font-family: var(--font-plex-mono), monospace; font-size: 0.88em; }
 .article-prose figure { margin: 2rem 0; }
 .article-prose picture, .article-prose img { display: block; max-width: 100%; }
 .article-prose figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
@@ -165,7 +169,7 @@ a:focus-visible {
 
 /* Section label */
 .section-label {
-  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;

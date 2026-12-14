@@ -41,7 +41,7 @@ export default async function ArticlePage({ params }: Props) {
         <Link href="/writing" className="prose-link text-sm">← All writing</Link>
         <header className="mt-12 border-b border-border pb-8 sm:mt-16 sm:pb-10">
           <p className="section-label">{article.label}</p>
-          <h1 className="mt-4 max-w-[18ch] text-3xl font-medium leading-tight tracking-tight sm:text-[2.5rem]">{article.title}</h1>
+          <h1 className="book mt-4 max-w-[18ch] text-4xl leading-tight tracking-tight sm:text-5xl">{article.title}</h1>
           {article.subtitle && <p className="mt-5 text-base leading-relaxed text-muted">{article.subtitle}</p>}
           <p className={`${article.subtitle ? 'mt-2' : 'mt-5'} text-sm text-muted`}><time dateTime={article.date}>{article.dateLabel}</time><span aria-hidden="true"> · </span>{article.readMinutes} min read</p>
           {article.githubUrl && (

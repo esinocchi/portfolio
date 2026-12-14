@@ -4,16 +4,20 @@ import { Experience } from '@/components/sections/Experience';
 import { Projects } from '@/components/sections/Projects';
 import { Contact } from '@/components/sections/Contact';
 import { WritingPreview } from '@/components/sections/WritingPreview';
+import { Life } from '@/components/sections/Life';
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <div id="about">
       <Navigation />
-      <About />
-      <Experience />
-      <Projects />
-      <WritingPreview />
+      <main className="journal">
+        <About />
+        <Projects />
+        <Experience />
+        <WritingPreview />
+        <Life />
+      </main>
       <Contact />
-    </main>
+    </div>
   );
 }

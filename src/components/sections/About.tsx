@@ -1,53 +1,58 @@
 import Image from 'next/image';
 
+const links = {
+  minecraft: ['Minecraft', 'minecraft.png', 'https://www.minecraft.net/'],
+  college: ['Penn State', 'penn-state.svg', 'https://www.psu.edu/'],
+  ibm: ['IBM', 'ibm.png', 'https://www.ibm.com/'],
+  fort: ['Fort Gamma', 'fort.png', 'https://fortgamma.com/'],
+};
+
+function Tag({ name }: { name: keyof typeof links }) {
+  const [label, icon, href] = links[name];
+  const wordmark = name === 'ibm';
+  return (
+    <a className={`chip ${name}`} href={href} target="_blank" rel="noopener noreferrer">
+      <Image
+        src={`/journal/${icon}`}
+        width={wordmark ? 180 : 32}
+        height={wordmark ? 67 : 32}
+        unoptimized
+        alt={wordmark ? label : ''}
+      />
+      {!wordmark && label}
+    </a>
+  );
+}
+
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-2xl px-5 sm:px-6">
-      <div className="pb-16 sm:pb-24">
-        <div className="mb-8 size-24 overflow-hidden rounded-full border border-border sm:mb-10 sm:size-28">
-          <Image
-            src="/profile.jpg"
-            alt="Evan Sinocchi"
-            width={112}
-            height={112}
-            className="w-full h-full object-cover"
-          />
-        </div>
-
-        <p className="text-base leading-relaxed text-foreground sm:text-[17px]">
-          Hi, i&apos;m Evan, a CS student at Penn State. I work as a{" "}
-          <span className="font-medium">AI Engineer Co-Op at IBM</span>{" "}
-          building an account intelligence for financial services clients, a{" "}
-          <span className="font-medium">founding engineer at Fort Gamma</span>,
-          and I&apos;ve built automated twilio insurance quote workflows at Truvo.
+    <section className="cover" aria-labelledby="name">
+      <h1 id="name" className="book">
+        Evan
+        <br />
+        <i>Sinocchi</i>
+      </h1>
+      <div className="intro">
+        <p>
+          I was eight when I started running a <Tag name="minecraft" /> server on my dad’s old PC. The
+          fans were louder than our air conditioner.
         </p>
-
-        <p className="mt-5 text-base leading-relaxed text-muted sm:text-[17px]">
-          It all started with playing Minecraft at eight years old, with my dad&apos;s old PC that was louder than my air conditioner.
-          Soon enough I was spending countless hours setting up and maintaining a Minecraft server.
-        </p>
-
-        <p className="mt-5 text-base leading-relaxed text-muted sm:text-[17px]">
-          Outside of work I train muay thai, cook, and lift. They teach me the
-          same discipline I try to bring to engineering.
-        </p>
-
-        <p className="mt-8 text-[15px] leading-relaxed text-muted">
-          Reach me at{" "}
-          <a className="prose-link" href="mailto:evan.sinocchi@gmail.com">
-            evan.sinocchi@gmail.com
-          </a>{" "}
-          or find me on{" "}
-          <a className="prose-link" href="https://github.com/esinocchi" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-          {" "}or{" "}
-          <a className="prose-link" href="https://linkedin.com/in/esinocchi" target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
-          .
+        <p>
+          These days I study computer science at <Tag name="college" />, build AI tools at{' '}
+          <Tag name="ibm" /> and work on financial software at <Tag name="fort" />.
         </p>
       </div>
+      <figure>
+        <Image
+          src="/journal/portrait.webp"
+          alt="Evan Sinocchi smiling on a front porch"
+          width={1024}
+          height={1280}
+          unoptimized
+          priority
+        />
+        <figcaption className="book">Field notes on engineering and everyday life.</figcaption>
+      </figure>
     </section>
   );
 }
