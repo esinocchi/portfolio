@@ -25,9 +25,8 @@ export function WritingPreview() {
         </Link>
       ))}
       <aside className="questions">
-        <small>Open questions</small>
+        <small>Open question</small>
         <p>When I hand a task to an AI agent, how much of it am I still keeping in my head?</p>
-        <p>Which part of this system would I miss if I took it out?</p>
       </aside>
     </section>
   );

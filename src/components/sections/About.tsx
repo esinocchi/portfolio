@@ -41,10 +41,6 @@ export function About() {
           These days I study computer science at <Tag name="college" />, build AI tools at{' '}
           <Tag name="ibm" /> and work on financial software at <Tag name="fort" />.
         </p>
-        <p className="text-muted">
-          I still like figuring out how things work. Lately I’ve been asking how much of the complexity
-          we actually need.
-        </p>
       </div>
       <figure>
         <Image
