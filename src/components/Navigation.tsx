@@ -1,37 +1,33 @@
 import Link from 'next/link';
 
+const home = { href: '/', label: 'About' };
 const navItems = [
-  { href: '/', label: 'About' },
+  { href: '/#work', label: 'Work' },
   { href: '/#experience', label: 'Experience' },
-  { href: '/#projects', label: 'Projects' },
-  { href: '/writing', label: 'Writing' },
-  { href: '/#contact', label: 'Contact' }
+  { href: '/#writing', label: 'Notes' },
+  { href: '/#life', label: 'Life' },
+  { href: '/#contact', label: 'Contact ↗' },
 ];
 
 export function Navigation() {
   return (
-    <nav aria-label="Main navigation" className="w-full">
-      <div className="mx-auto max-w-2xl px-5 py-6 sm:px-6 sm:py-10">
-        <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <Link
-            href="/#about"
-            className="flex min-h-11 items-center text-[15px] font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-          >
-            Evan Sinocchi
+    <nav
+      aria-label="Main navigation"
+      className="journal-nav flex flex-col sm:flex-row sm:items-center sm:justify-between"
+    >
+      <Link
+        href={home.href}
+        aria-label={`A Work in Progress — ${home.label}`}
+        className="book flex min-h-11 items-center text-2xl italic tracking-tight text-muted"
+      >
+        A Work in Progress
+      </Link>
+      <div className="flex justify-between sm:gap-6 lg:gap-8">
+        {navItems.map(({ href, label }) => (
+          <Link key={href} href={href} className="flex min-h-11 items-center">
+            {label}
           </Link>
-
-          <div className="flex w-full flex-wrap items-center gap-x-3 sm:w-auto sm:gap-5">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="flex min-h-11 items-center text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
     </nav>
   );

@@ -1,131 +1,181 @@
-import { ScreenshotPreview } from '@/components/ScreenshotPreview';
+'use client';
 
-interface Project {
-  title: string;
-  description: string;
-  status?: string;
-  githubUrl?: string;
-  liveUrl?: string;
-}
+import dynamic from 'next/dynamic';
+import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
 
-const projects: Project[] = [
-  {
-    title: 'Canvas Classmate',
-    description:
-      'AI-powered assistant for Canvas LMS that cut search time from 23s to 9s using RAG with Qdrant and OpenAI.',
-    status: 'co-founded',
-    githubUrl: 'https://github.com/esinocchi/Canvas-Classmate',
-    liveUrl: 'https://youtu.be/DJJkvD2E_jo',
-  },
-  {
-    title: 'Buddy',
-    description:
-      'AI chatbot for Penn State students using RAG with Pinecone for PSU-specific knowledge, with streaming responses.',
-    status: 'for ml@psu',
-    githubUrl: 'https://github.com/esinocchi/chat.mlpsu.org',
-    liveUrl: 'https://buddy.mlpsu.org/',
-  },
-  {
-    title: 'MNIST Classifier',
-    description:
-      'CNN hitting 99.25% accuracy on MNIST with PyTorch, plus neural nets built from scratch in NumPy.',
-    githubUrl: 'https://github.com/esinocchi/MNIST-Classification',
-  },
+const DigitLab = dynamic(() => import('../demos/DigitLab'), {
+  loading: () => <p role="status">Loading the neural network…</p>,
+});
+
+const fortGamma = 'https://fortgamma.com/';
+const canvasDemo = 'https://youtu.be/DJJkvD2E_jo';
+const views = [
+  { title: 'Overview', file: 'overview', alt: 'NVIDIA sample stock dashboard in Fort Gamma' },
+  { title: 'Financials', file: 'financials', alt: 'NVIDIA sample income statement and cash flows' },
 ];
 
-function ProjectLinks({ project }: { project: Project }) {
-  if (!project.githubUrl && !project.liveUrl) return null;
-
+function FortGamma() {
+  const [view, setView] = useState(views[0]);
   return (
-    <p className="mt-2 text-[14px]">
-      {project.githubUrl && (
-        <a className="prose-link mr-4" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-          github
+    <article className="feature">
+      <div className="feature-head">
+        <div>
+          <small>Founding engineer</small>
+          <h3 className="book">Fort Gamma</h3>
+        </div>
+        <div>
+          <p>
+            How much of a stock forecast comes down to one assumption? At Fort Gamma, I build tools that
+            let you read the financials, compare companies and try the numbers yourself.
+          </p>
+          <a className="textlink" href={fortGamma} target="_blank" rel="noopener noreferrer">
+            Visit Fort Gamma ↗
+          </a>
+        </div>
+      </div>
+      <div className="switcher">
+        {views.map((item) => (
+          <button key={item.file} aria-pressed={item === view} onClick={() => setView(item)}>
+            {item.title}
+          </button>
+        ))}
+      </div>
+      <a
+        className="stage"
+        href={fortGamma}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit Fort Gamma"
+      >
+        <Image
+          src={`/journal/${view.file}.webp`}
+          width={2312}
+          height={1236}
+          alt={view.alt}
+          unoptimized
+        />
+      </a>
+    </article>
+  );
+}
+
+function DigitPreview() {
+  return (
+    <Image
+      src="/journal/digits.webp"
+      width={800}
+      height={600}
+      alt="Handwritten digits and their labels"
+      unoptimized
+    />
+  );
+}
+
+function DigitDialog({ dismiss }: { dismiss: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    ref.current?.showModal();
+  }, []);
+  return (
+    <dialog
+      className="project-dialog"
+      ref={ref}
+      aria-labelledby="project-title"
+      onClose={dismiss}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) e.currentTarget.close();
+      }}
+    >
+      <header className="bar">
+        <small>Computer vision</small>
+        <button onClick={() => ref.current?.close()}>Close ×</button>
+      </header>
+      <article>
+        <h2 className="book" id="project-title">
+          MNIST Classifier
+        </h2>
+        <p>
+          My original PyTorch CNN reached 99.25% on MNIST. This smaller browser CNN scored 96.09% on the
+          10,000 test images.
+        </p>
+        <a
+          className="textlink"
+          href="https://github.com/esinocchi/MNIST-Classification"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Original project ↗
         </a>
-      )}
-      {project.liveUrl && (
-        <a className="prose-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-          live
-        </a>
-      )}
-    </p>
+        <div className="demo">
+          <DigitLab />
+        </div>
+        <details>
+          <summary>Sample digits</summary>
+          <DigitPreview />
+        </details>
+      </article>
+    </dialog>
   );
 }
 
 export function Projects() {
+  const [showDigits, setShowDigits] = useState(false);
   return (
-    <section id="projects" className="mx-auto max-w-2xl px-5 sm:px-6">
-      <div className="pb-16 sm:pb-24">
-        <h2 className="section-label mb-8">Selected Work</h2>
-
-        <article className="border-y border-border py-5 sm:py-6">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-            <h3 className="text-[17px] font-medium">Fort Gamma</h3>
-            <a className="prose-link text-[14px]" href="https://fortgamma.com" target="_blank" rel="noopener noreferrer">
-              visit product
-            </a>
-          </div>
-          <p className="mt-3 max-w-[68ch] text-[15px] leading-relaxed text-muted">
-            Investment research is usually fragmented: a filing in one tab, a price chart in another, a spreadsheet somewhere else, and a valuation model that is difficult to revisit. Fort Gamma brings those pieces into one research surface—so the work can move from understanding a business to forming and stress-testing an opinion.
+    <section id="work">
+      <h2 id="projects">Selected work</h2>
+      <FortGamma />
+      <article className="secondary mnist">
+        <button
+          className="stage"
+          aria-label="Try demo for MNIST Classifier"
+          onClick={() => setShowDigits(true)}
+        >
+          <DigitPreview />
+          <span>Try demo</span>
+        </button>
+        <div>
+          <small>Computer vision</small>
+          <h3 className="book">MNIST Classifier</h3>
+          <p>
+            How does a line of pixels become a seven? Draw a digit, follow it through the network and
+            inspect the math behind any cell.
           </p>
-
-          <div className="mt-8 grid gap-7 md:grid-cols-2 md:gap-5">
-            <figure>
-              <ScreenshotPreview
-                previewSrc="/projects/fort-gamma-visual-overview-focus.png"
-                fullSrc="/projects/fort-gamma-visual-overview.png"
-                alt="Fort Gamma Visual Overview showing Coinbase financial research and revenue history"
-                title="Visual Overview"
-                description="Historical financials, valuation context, and the metrics that change a company's story in one research surface."
-                previewWidth={3360}
-                previewHeight={2100}
-                fullWidth={5118}
-                fullHeight={2650}
-              />
-              <figcaption className="mt-3 text-[14px] leading-relaxed text-muted">
-                <span className="font-medium text-foreground">Visual Overview.</span> Historical financials, valuation context, and the metrics that change a company&apos;s story in one research surface.
-              </figcaption>
-            </figure>
-
-            <figure>
-              <ScreenshotPreview
-                previewSrc="/projects/fort-gamma-dcf-focus.png"
-                fullSrc="/projects/fort-gamma-dcf.png"
-                alt="Fort Gamma DCF Levered Simple with illustrative Coinbase valuation assumptions"
-                title="DCF Levered Simple"
-                description="An assumption-first valuation model that makes the path from projected cash flows to intrinsic value legible."
-                previewWidth={3360}
-                previewHeight={2100}
-                fullWidth={5120}
-                fullHeight={2652}
-              />
-              <figcaption className="mt-3 text-[14px] leading-relaxed text-muted">
-                <span className="font-medium text-foreground">DCF Levered Simple.</span> An assumption-first valuation model that makes the path from projected cash flows to intrinsic value legible.
-              </figcaption>
-            </figure>
-          </div>
-
-          <p className="mt-6 text-[13px] leading-relaxed text-muted">
-            Screens use illustrative assumptions and are not investment advice.
-          </p>
-        </article>
-
-        <div className="mt-12">
-          <h3 className="mb-3 text-[15px] font-medium">Other projects</h3>
-          <div>
-            {projects.map((project) => (
-              <article key={project.title} className="border-b border-border py-5 last:border-b-0">
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                  <h4 className="text-[16px] font-medium">{project.title}</h4>
-                  {project.status && <span className="font-mono text-xs text-muted">{project.status}</span>}
-                </div>
-                <p className="mt-2 max-w-[68ch] text-[15px] leading-relaxed text-muted">{project.description}</p>
-                <ProjectLinks project={project} />
-              </article>
-            ))}
-          </div>
+          <button className="textlink" onClick={() => setShowDigits(true)}>
+            Explore the network ↗
+          </button>
         </div>
-      </div>
+      </article>
+      <article className="secondary">
+        <a
+          className="stage"
+          href={canvasDemo}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Watch Canvas Classmate on YouTube"
+        >
+          <Image
+            src="/journal/canvas.webp"
+            width={1800}
+            height={1014}
+            alt="Canvas Classmate course assistant"
+            unoptimized
+          />
+          <span>▶ Watch demo</span>
+        </a>
+        <div>
+          <small>Education</small>
+          <h3 className="book">Canvas Classmate</h3>
+          <p>
+            Was that deadline in the syllabus or the assignment? We built a way to search across Canvas
+            course materials and cut search time from 23 seconds to 9.
+          </p>
+          <a className="textlink" href={canvasDemo} target="_blank" rel="noopener noreferrer">
+            Watch demo on YouTube ↗
+          </a>
+        </div>
+      </article>
+      {showDigits && <DigitDialog dismiss={() => setShowDigits(false)} />}
     </section>
   );
 }

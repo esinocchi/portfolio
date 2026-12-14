@@ -1,0 +1,452 @@
+@import './demos.css';
+.book {
+  font-family: var(--font-serif), Georgia, serif;
+}
+.journal,
+.journal-nav {
+  width: min(85%, 1200px);
+  margin-inline: auto;
+  letter-spacing: -0.012em;
+}
+.journal-nav {
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0 8px;
+  font-size: 15px;
+}
+.journal button,
+.journal summary {
+  cursor: pointer;
+}
+:is(.journal, .journal-nav) :is(a, button):not(:where(.demo *)):hover {
+  color: var(--oxide);
+}
+.journal :focus-visible,
+.journal-nav :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.journal small {
+  font:
+    12px/1.5 var(--font-plex-mono),
+    monospace;
+  color: var(--blue);
+  letter-spacing: -0.025em;
+}
+.journal > section:not(.cover),
+footer.journal {
+  border-top: 1px solid var(--border);
+  padding-block: 22px 60px;
+}
+.journal section > h2,
+.journal #writing h2,
+footer.journal h2 {
+  font:
+    italic 400 30px/1 var(--font-serif),
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  color: var(--muted);
+}
+.journal h3 {
+  font-size: clamp(28px, 3.4vw, 52px);
+  font-weight: 410;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.cover {
+  display: grid;
+  grid-template-columns: 52% 39%;
+  column-gap: 9%;
+  padding: 54px 0 68px;
+}
+.cover h1 {
+  font-size: min(10.25vw, 145px);
+  line-height: 0.84;
+  letter-spacing: -0.065em;
+  font-weight: 360;
+  margin: 0 0 28px -0.04em;
+  align-self: end;
+}
+.cover h1 i {
+  font-weight: 340;
+}
+.intro p {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.57;
+  max-width: 51ch;
+}
+.intro p + p {
+  margin-top: 0.75em;
+}
+.cover figure {
+  grid-area: 1/2/3/3;
+  align-self: center;
+  display: flex;
+  gap: 8px;
+}
+.cover figure img {
+  width: calc(100% - 25px);
+  aspect-ratio: 0.8;
+  filter: saturate(0.8);
+  object-fit: cover;
+}
+.cover figcaption {
+  writing-mode: vertical-rl;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  vertical-align: middle;
+  height: 1.55em;
+  white-space: nowrap;
+  font-size: 0.86em;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  padding: 0.06em 0.38em;
+  border-radius: 0.36em;
+  color: var(--ink);
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, currentColor 19%, transparent);
+  filter: saturate(0.62);
+}
+.chip img {
+  width: 1.05em;
+  height: 1.05em;
+  object-fit: contain;
+}
+.chip.ibm img {
+  width: auto;
+  height: 0.88em;
+}
+.chip.minecraft img {
+  width: 1.18em;
+  height: 1.18em;
+}
+.chip.fort img {
+  width: 1.28em;
+}
+.minecraft {
+  --ink: #32622b;
+  --wash: #e6f1db;
+}
+.college {
+  --ink: #213e64;
+  --wash: #e7edf4;
+}
+.ibm {
+  --ink: #1452a4;
+  --wash: #e3efff;
+}
+.fort {
+  --ink: #373665;
+  --wash: #edebf7;
+}
+.intro .chip:hover {
+  background: color-mix(in srgb, var(--wash), var(--ink) 8%);
+  border-color: currentColor;
+  color: var(--ink);
+}
+.feature-head {
+  display: grid;
+  grid-template-columns: 41% 1fr;
+  gap: 4%;
+  margin: 34px 0;
+}
+.feature h3 {
+  font-size: clamp(43px, 6.25vw, 96px);
+  margin-top: 16px;
+}
+.feature-head p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.textlink {
+  display: inline-block;
+  margin-top: 15px;
+  font-size: 15px;
+  color: var(--blue);
+  border-bottom: 1px solid currentColor;
+}
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  background: #dbe3e6;
+  color: var(--blue);
+  padding: 0 4%;
+  font-weight: 500;
+  font-size: 15px;
+}
+.switcher button {
+  padding: 16px 0;
+  border-bottom: 2px solid transparent;
+}
+.switcher [aria-pressed='true'] {
+  border-color: currentColor;
+  font-weight: 600;
+}
+.feature {
+  margin-bottom: 32px;
+}
+.stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  overflow: hidden;
+  background: #dbe3e6;
+  padding: 3% 0 5%;
+}
+.stage img {
+  width: 92%;
+  border-radius: 2px;
+  box-shadow: 0 7px 24px #2233471f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage img {
+    transition: transform 0.22s ease-out;
+  }
+  .stage:hover img {
+    transform: scale(1.015);
+  }
+  .chip {
+    transition:
+      background 0.18s,
+      border-color 0.18s;
+  }
+}
+.secondary {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 6%;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+  align-items: center;
+}
+.secondary h3 {
+  margin: 10px 0 14px;
+}
+.secondary p {
+  max-width: 52ch;
+}
+.secondary .stage {
+  position: relative;
+  aspect-ratio: 1.56;
+  background: #e0e5dc;
+  padding: 0;
+}
+.secondary .stage img {
+  width: 82%;
+}
+.secondary.mnist .stage img {
+  width: 68%;
+}
+.secondary .stage span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: white;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 2px 14px #0002;
+}
+#experience h2,
+#writing h2,
+#contact h2 {
+  margin-bottom: 24px;
+}
+.job,
+.entry {
+  display: grid;
+  grid-template-columns: 32% 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 25px 0;
+  border-top: 1px solid var(--border);
+}
+.job h3 {
+  font-size: clamp(24px, 2.4vw, 40px);
+}
+.job p {
+  font-size: 18px;
+}
+.entry {
+  grid-template-columns: 1fr auto;
+}
+.entry h3 {
+  font-size: clamp(25px, 3vw, 46px);
+}
+.entry p {
+  max-width: 60ch;
+}
+.questions {
+  display: grid;
+  grid-template-columns: 20% 1fr 1fr;
+  gap: 5%;
+  padding-top: 30px;
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+}
+.questions p {
+  font: italic 400 clamp(21px, 2vw, 27px)/1.24 var(--font-serif);
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+.objects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 6%;
+  margin-top: 30px;
+}
+.objects img {
+  width: 80%;
+  margin: 0 auto 20px;
+}
+.objects i {
+  display: block;
+  font-size: 26px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+footer.journal {
+  padding-bottom: 32px;
+}
+#contact .book {
+  font-size: clamp(20px, 3vw, 44px);
+  letter-spacing: -0.045em;
+}
+#contact small {
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .journal,
+  .journal-nav {
+    width: 89%;
+  }
+  .journal-nav {
+    padding: 8px 0 0;
+    font-size: clamp(12px, 3.1vw, 14px);
+  }
+  .cover {
+    grid-template-columns: 57% 40%;
+    gap: 18px 3%;
+    padding: 28px 0 38px;
+  }
+  .cover h1 {
+    font-size: 15.4vw;
+    align-self: center;
+    margin: 0;
+  }
+  .cover figure {
+    grid-row: 1;
+  }
+  .cover figure img {
+    aspect-ratio: 0.85;
+    width: 100%;
+  }
+  .cover figcaption {
+    display: none;
+  }
+  .intro {
+    grid-column: 1/-1;
+  }
+  .intro p,
+  .feature-head p {
+    font-size: 16px;
+  }
+  .journal > section:not(.cover) {
+    padding-bottom: 38px;
+  }
+  .feature-head,
+  .secondary,
+  .questions,
+  .objects {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .feature-head {
+    margin: 22px 0;
+  }
+  .feature h3 {
+    font-size: 48px;
+  }
+  .switcher {
+    gap: 12px;
+    font-size: clamp(11px, 3vw, 14px);
+    padding: 0 3%;
+  }
+  .switcher button {
+    padding: 12px 0;
+  }
+  .feature .stage img {
+    width: 96%;
+  }
+  .secondary {
+    padding: 24px 0;
+  }
+  .secondary .stage {
+    aspect-ratio: 2.35;
+  }
+  .secondary .stage img {
+    width: 65%;
+  }
+  .secondary.mnist .stage img {
+    width: 47%;
+  }
+  .secondary .stage span {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  .job {
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+    padding: 16px 0;
+  }
+  .job p {
+    grid-row: 2;
+    grid-column: 1/-1;
+    font-size: 15px;
+  }
+  .job h3 {
+    font-size: 20px;
+  }
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .journal small {
+    font-size: 11px;
+  }
+  .objects figure {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+  .objects img {
+    width: 100%;
+    margin: 0;
+  }
+  .objects figcaption {
+    font-size: 15px;
+  }
+}
+@media (max-width: 430px) {
+  .job {
+    grid-template-columns: 1fr;
+  }
+  .job small {
+    grid-row: 3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root {
+    scroll-behavior: auto;
+  }
+}
